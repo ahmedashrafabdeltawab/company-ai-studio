@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Company AI Studio</title>
+    <script>
+      // apply saved theme before first paint to avoid a flash
+      try {
+        var t = localStorage.getItem('cas.theme') || 'system';
+        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var l = localStorage.getItem('cas.lang') || 'en';
+        document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    </script>
+    
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="./assets/charts-B00uHzZc.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-LOURuNrw.js">
+    <link rel="modulepreload" crossorigin href="./assets/motion-BxYrYMcz.js">
+    <link rel="stylesheet" crossorigin href="./assets/motion-fOJvfYOR.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-09EfHVx9.css">
+  
+    <script>
+      // Demo: start the app only after the service worker that replays the recorded API is in control.
+      (function () {
+        try { if (!localStorage.getItem('cas.demo.v1')) { localStorage.setItem('cas.lang', 'en'); localStorage.setItem('cas.theme', 'dark'); localStorage.setItem('cas.demo.v1', '1') } } catch (e) {}
+        function boot() { var s = document.createElement('script'); s.type = 'module'; s.crossOrigin = ''; s.src = './assets/index-B4FBvYpJ.js'; document.head.appendChild(s) }
+        if (!('serviceWorker' in navigator)) { document.getElementById('demo-nosw').hidden = false; return }
+        navigator.serviceWorker.register('./sw.js').then(function () {
+          if (navigator.serviceWorker.controller) return boot()
+          navigator.serviceWorker.addEventListener('controllerchange', boot, { once: true })
+        })
+      })()
+    </script>
+    <style>
+      .demo-ribbon { position: fixed; z-index: 9999; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
+        padding: 8px 14px; border-radius: 999px; font: 500 12.5px/1.3 Inter, system-ui, sans-serif; color: #e8eefc; background: rgba(12, 18, 32, .88);
+        border: 1px solid rgba(120, 160, 255, .35); box-shadow: 0 6px 24px rgba(0,0,0,.35); backdrop-filter: blur(8px); max-width: calc(100vw - 24px) }
+      .demo-ribbon b { color: #8fb4ff } .demo-ribbon a { color: #8fb4ff } .demo-ribbon button { all: unset; cursor: pointer; opacity: .7; padding: 0 2px }
+      @media (max-width: 640px) { .demo-ribbon { font-size: 11px; bottom: 8px } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div class="demo-ribbon" id="demo-ribbon"><span><b>Live demo</b> · real UI, synthetic data, answers recorded from the local AI · read-only</span>
+      <a href="https://github.com/ahmedashrafabdeltawab/company-ai-studio" target="_blank" rel="noopener">About</a>
+      <button type="button" aria-label="Hide" onclick="this.parentNode.remove()">✕</button></div>
+    <p id="demo-nosw" hidden style="padding:24px;font-family:system-ui">This demo needs a browser with service workers (any recent Chrome, Edge, Firefox or Safari).</p>
+  </body>
+</html>
